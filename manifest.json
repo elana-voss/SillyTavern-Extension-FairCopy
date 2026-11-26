@@ -1,0 +1,15 @@
+{
+  "display_name": "Fair Copy",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "Elana Voss",
+  "auto_update": true,
+  "homePage": "https://github.com/elana-voss/SillyTavern-Extension-FairCopy",
+  "version": "0.1.0",
+  "minimum_client_version": "1.17.0",
+  "hooks": {
+    "activate": "start"
+  }
+}
