@@ -7,7 +7,7 @@
   "author": "Elana Voss",
   "auto_update": true,
   "homePage": "https://github.com/elana-voss/SillyTavern-Extension-FairCopy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minimum_client_version": "1.17.0",
   "hooks": {
     "activate": "start"

@@ -249,7 +249,12 @@ var RULES_V5_7 = replaced(RULES_V5_4, {
   "A reworded": swapped(RULES_V5_4, "A reworded", [["the line is reworded to show it, its meaning kept; no other sentence", `${REWORDED}; no other sentence`]]),
   "Leave strong": swapped(RULES_V5_4, "Leave strong", [["no task is applied", "no rule is applied"]])
 });
-var rewritePromptV5_7 = (text, user) => promptV5(text, user, { before: [], tasks: TASKS_V5_7, owner: OWNER_RULES_V5_4, rules: RULES_V5_7, hints: [], format: FORMAT_REWRITE });
+
+// src/core/product/prompt-v5-8.ts
+var O5 = `- O5 Say what happens, not what does not: a negated action or reaction ("she didn't flinch", "he did not look away") is said as what the character does instead only where the reply tells it or the plain opposite says the same ("he did not look away": "he kept his eyes on her"; "did not let go": "held on"); else it stays, and no event is added. R3's "not un-" and R13's "not X; Y" are mended as those rules say. A "not" stays where what didn't happen is itself an event (it changes what the user's character can respond to): a refusal, a door that didn't open, an answer that never came; and where it tells what a character does not know, does not see or cannot tell. This rule changes no spoken line.`;
+var O6 = `- O6 At most two actions joined in one sentence by "and", "as", "while", "then" or a comma, a comma string that gives the urgency of action excepted (R20); a clause of reason, time or condition (because, when, if, before, after) is not counted. A longer chain of actions is split into sentences, in the order the reply tells them; what the reply tells as happening at once is still told as at once, but for a stimulus and its response (S2). An "as" join still follows S2 and R25. When short sentences are joined (R20), it is never with "as" (R25), and the joined sentence also stops at two actions. The split sentences follow R20's rule on three in a row opening on the same word. A chain whose repetition builds rhythm or escalation stays (R15). This rule changes no spoken line.`;
+var OWNER_RULES_V5_8 = [...OWNER_RULES_V5_4, O5, O6];
+var rewritePromptV5_8 = (text, user) => promptV5(text, user, { before: [], tasks: TASKS_V5_7, owner: OWNER_RULES_V5_8, rules: RULES_V5_7, hints: [], format: FORMAT_REWRITE });
 
 // src/core/product/rewrite.ts
 var EDITOR_MAX_TOKENS = 16384;
@@ -272,7 +277,7 @@ async function rewritePass(prompt, text, pass, deps) {
   if (reply.trim() === text.trim()) return { reason: "no-edits-survived", notes: [`pass ${pass}: the rewritten reply equals the reply`], ...none() };
   return { text: reply, notes: [`pass ${pass}: the reply rewritten whole`], ...none() };
 }
-async function rewriteWhole(reply, deps, user = "", prompt = rewritePromptV5_7) {
+async function rewriteWhole(reply, deps, user = "", prompt = rewritePromptV5_8) {
   const r = await rewritePass(prompt(reply, user), reply, 1, deps);
   if ("text" in r) return { text: r.text, notes: r.notes, reason: "kept" };
   const [note, ...rest] = r.notes;
